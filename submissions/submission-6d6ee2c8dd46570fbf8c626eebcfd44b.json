@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "plugin_id": "community_242235968_microscope_scale_layer_r",
+  "original_id": "microscope_scale_layer_r",
+  "version": "1.0.0",
+  "metadata": {
+    "cache_dir": "cache",
+    "category": {
+      "en": "Image Processing",
+      "zh": "图像处理"
+    },
+    "command_template": "Rscript --vanilla /scripts/scripts/native.R {payload} {example} {input_dir}",
+    "description": {
+      "en": "Use the built-in R environment to extract scale bars from microscopy images and edit labels and bar lengths across a folder. Supports JPEG, PNG and single-page TIFF. The plugin ZIP includes sample files.",
+      "zh": "使用内置 R 环境提取显微图像中的比例尺，可批量修改同一文件夹内图片的标注文字和尺线长度。支持 JPEG、PNG 和单页 TIFF，插件压缩包内含示例文件。"
+    },
+    "execution_mode": "merge",
+    "id": "microscope_scale_layer_r",
+    "local_binary": false,
+    "name": {
+      "en": "Microscope Scale Layer (R)",
+      "zh": "显微图像比例尺图层（R）"
+    },
+    "outputs": [],
+    "parameters": [
+      {
+        "id": "example",
+        "required": false,
+        "type": "file"
+      },
+      {
+        "id": "input_dir",
+        "required": false,
+        "type": "directory"
+      },
+      {
+        "id": "payload",
+        "required": true,
+        "type": "text"
+      }
+    ],
+    "run_mode": "webapp",
+    "type": "cli",
+    "version": "1.0.0",
+    "webapp_bridge": {
+      "allow_user_paths": true,
+      "allowed_roots": [
+        "outputs",
+        "plugin"
+      ],
+      "enabled": true,
+      "file_extensions": [
+        "jpg",
+        "jpeg",
+        "png",
+        "tif",
+        "tiff"
+      ]
+    },
+    "webapp_entry": "index.html"
+  },
+  "owner": {
+    "id": 242235968,
+    "login": "XvZiQiang"
+  },
+  "submitted_by": {
+    "id": 242235968,
+    "login": "XvZiQiang"
+  },
+  "changelog": "WebApp：使用内置 R 环境提取显微图像中的比例尺，可批量修改同一文件夹内图片的标注文字和尺线长度。支持 JPEG、PNG 和单页 TIFF，插件压缩包内含示例文件",
+  "sha256": "cefafc73f4df7f32de1a490c7653e2e4b7469b8f8a2df2a26debba05b406eaf0",
+  "size": 4795126,
+  "source": {
+    "repository": "XvZiQiang/PrimiGenius-market-uploads",
+    "release_id": 488090196,
+    "asset_id": 901713397,
+    "sha256": "cefafc73f4df7f32de1a490c7653e2e4b7469b8f8a2df2a26debba05b406eaf0",
+    "commit": "ce0179063318de8a968ffdb35038d279a2ead220",
+    "path": "plugins/community_242235968_microscope_scale_layer_r",
+    "index_sha": "2a2f2a69aba5ed90e8d666f09fe30124be2c5038",
+    "preview_path": ".primigenius-preview/community_242235968_microscope_scale_layer_r"
+  },
+  "tag": "submission-6d6ee2c8dd46570fbf8c626eebcfd44b",
+  "review": {
+    "issue": 20,
+    "url": "https://github.com/jianbai-design/PrimiGenius-community-plugins/issues/20"
+  },
+  "submitted_at": "2026-12-18T15:25:30Z"
+}
