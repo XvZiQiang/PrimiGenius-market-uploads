@@ -1,0 +1,20 @@
+// Requires Node.js 16 or later (node:assert/strict).
+'use strict';
+const assert=require('node:assert/strict');
+const Viewport=require('../viewport.js');
+const near=(a,b)=>assert.ok(Math.abs(a-b)<1e-8,`${a} != ${b}`);
+const v=new Viewport(); v.resize(600,400); v.setImage(1200,800);
+near(v.scale,.5); near(v.zoom,1);
+const anchor=v.imagePoint(450,300); v.zoomAt(450,300,4);
+v.imagePoint(450,300).forEach((x,i)=>near(x,anchor[i]));
+v.screenPoint(...anchor).forEach((x,i)=>near(x,[450,300][i]));
+v.pan(70,-45); v.screenPoint(...anchor).forEach((x,i)=>near(x,[520,255][i]));
+const cursor=v.imagePoint(230,160); v.zoomAt(230,160,.8);
+v.imagePoint(230,160).forEach((x,i)=>near(x,cursor[i]));
+const before=v.imagePoint(v.width/2,v.height/2), zoom=v.zoom;
+v.resize(800,500); v.imagePoint(400,250).forEach((x,i)=>near(x,before[i])); near(v.zoom,zoom);
+v.focus([850,650,200,60]); near(v.screenPoint(950,680)[0],400); near(v.screenPoint(950,680)[1],250);
+const rect=v.visibleRect(); assert.ok(rect[0]>=0 && rect[1]>=0 && rect[0]+rect[2]<=1200 && rect[1]+rect[3]<=800);
+v.zoomAt(100,100,1e9); near(v.zoom,64); v.zoomAt(100,100,1e-9); near(v.zoom,1);
+v.fit(); near(v.x,25); near(v.y,0);
+console.log('Viewport checks passed: wheel anchor, pan, zoomed coordinates, resize, selection focus, clipping and reset.');
